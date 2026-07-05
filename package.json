@@ -1,0 +1,38 @@
+{
+  "name": "opencode-go-router",
+  "version": "0.1.0",
+  "description": "npx launcher for the OpenCode Go local model router (runs via uv, no global pip).",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shashankanil/opencode-go-router.git"
+  },
+  "homepage": "https://github.com/shashankanil/opencode-go-router",
+  "bugs": {
+    "url": "https://github.com/shashankanil/opencode-go-router/issues"
+  },
+  "license": "MIT",
+  "bin": {
+    "opencode-go-router": "bin/opencode-go-router.js"
+  },
+  "files": [
+    "bin",
+    "config",
+    "router",
+    "pyproject.toml",
+    "uv.lock",
+    "opencode.example.jsonc",
+    ".env.example",
+    "console/stub.html",
+    "README.md",
+    "MANIFEST.in"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "opencode",
+    "router",
+    "openai",
+    "llm"
+  ]
+}

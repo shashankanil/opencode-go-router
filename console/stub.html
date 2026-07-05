@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Go Router Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0b0d;
+        --panel: #12141a;
+        --accent: #e8a54b;
+        --text: #e8e6e3;
+        --muted: #6b7280;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "IBM Plex Mono", monospace;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+      }
+      h1 {
+        font-family: Syne, sans-serif;
+        color: var(--accent);
+      }
+      .card {
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+      }
+      input,
+      button {
+        font-family: inherit;
+      }
+      input {
+        width: 100%;
+        padding: 0.65rem;
+        background: #0a0b0d;
+        border: 1px solid #333;
+        color: var(--text);
+        border-radius: 8px;
+      }
+      button {
+        background: var(--accent);
+        border: none;
+        padding: 0.65rem 1.25rem;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 0.75rem;
+      }
+      pre {
+        font-size: 0.75rem;
+        overflow: auto;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Signal Router</h1>
+      <p class="note">Stub console — run <code>cd console && npm install && npm run build</code> for the full UI.</p>
+      <div class="card">
+        <label>API key</label>
+        <input id="key" type="password" value="local-router-key" />
+      </div>
+      <div class="card">
+        <button type="button" id="load">Load meta + routes</button>
+        <pre id="out">—</pre>
+      </div>
+    </div>
+    <script>
+      document.getElementById("load").onclick = async () => {
+        const h = { Authorization: "Bearer " + document.getElementById("key").value };
+        const meta = await fetch("/api/admin/meta", { headers: h }).then((r) => r.json());
+        const cfg = await fetch("/api/admin/config", { headers: h }).then((r) => r.json());
+        document.getElementById("out").textContent = JSON.stringify(
+          { meta, routes: Object.keys(cfg.config?.routes || {}) },
+          null,
+          2,
+        );
+      };
+    </script>
+  </body>
+</html>

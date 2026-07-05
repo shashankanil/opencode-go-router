@@ -1,0 +1,398 @@
+models:
+  cheap:
+  - deepseek-v4-flash
+  - mimo-v2.5
+  balanced:
+  - minimax-m3
+  - qwen3.7-plus
+  coding:
+  - kimi-k2.7-code
+  - deepseek-v4-pro
+  reasoning:
+  - glm-5.2
+  - qwen3.7-max
+routes:
+  ui_frontend:
+    default: glm-5.2
+    fallback: kimi-k2.7-code
+    protected: true
+  react_component:
+    default: glm-5.2
+    fallback: kimi-k2.7-code
+    protected: true
+  css_tailwind:
+    default: glm-5.2
+    fallback: kimi-k2.7-code
+    protected: true
+  documentation:
+    default: deepseek-v4-flash
+    fallback: mimo-v2.5
+    protected: false
+  explanation:
+    default: deepseek-v4-flash
+    fallback: mimo-v2.5
+    protected: false
+  writing:
+    default: mimo-v2.5
+    fallback: minimax-m3
+    protected: false
+  backend_api:
+    default: minimax-m3
+    fallback: kimi-k2.7-code
+    protected: false
+  database:
+    default: kimi-k2.7-code
+    fallback: glm-5.2
+    protected: true
+  debugging:
+    default: kimi-k2.7-code
+    fallback: glm-5.2
+    protected: true
+  test_generation:
+    default: kimi-k2.7-code
+    fallback: minimax-m3
+    protected: true
+  refactor:
+    default: kimi-k2.7-code
+    fallback: glm-5.2
+    protected: true
+  repo_wide:
+    default: kimi-k2.7-code
+    fallback: glm-5.2
+    protected: true
+  architecture:
+    default: glm-5.2
+    fallback: kimi-k2.7-code
+    protected: true
+  security_auth:
+    default: glm-5.2
+    fallback: kimi-k2.7-code
+    protected: true
+  devops_infra:
+    default: deepseek-v4-pro
+    fallback: kimi-k2.7-code
+    protected: true
+  unknown:
+    default: deepseek-v4-flash
+    fallback: minimax-m3
+    protected: false
+fallback_chains:
+  cheap:
+  - deepseek-v4-flash
+  - mimo-v2.5
+  backend:
+  - minimax-m3
+  - qwen3.7-plus
+  - kimi-k2.7-code
+  debug:
+  - kimi-k2.7-code
+  - glm-5.2
+  ui:
+  - glm-5.2
+  - kimi-k2.7-code
+  security:
+  - glm-5.2
+  - kimi-k2.7-code
+quota_modes:
+  normal:
+    downgrade_unprotected: false
+    cheap_only_unprotected: false
+  conserve:
+    downgrade_unprotected: true
+    cheap_only_unprotected: false
+  emergency:
+    downgrade_unprotected: false
+    cheap_only_unprotected: true
+overrides:
+  '@glm':
+    model: glm-5.2
+  '@kimi':
+    model: kimi-k2.7-code
+  '@cheap':
+    model: deepseek-v4-flash
+  '@strong':
+    model: glm-5.2
+  '@ui':
+    model: glm-5.2
+    task_type: ui_frontend
+  '@debug':
+    model: kimi-k2.7-code
+    task_type: debugging
+classifier:
+  task_precedence:
+  - ui_frontend
+  - react_component
+  - css_tailwind
+  - debugging
+  - test_generation
+  - refactor
+  - repo_wide
+  - architecture
+  - security_auth
+  - devops_infra
+  - documentation
+  - explanation
+  - writing
+  - database
+  - backend_api
+  task_rules:
+    ui_frontend:
+      keywords:
+      - ui
+      - frontend
+      - landing page
+      - dashboard
+      - screen
+      - responsive
+      - make it look
+      - polish
+      - layout
+      - premium
+      - clean design
+      - visual
+      - ux
+      file_extensions:
+      - .tsx
+      - .jsx
+      - .vue
+      - .svelte
+      visual_keywords:
+      - design
+      - style
+      - layout
+      - responsive
+      - tailwind
+      - polish
+      - visual
+      - ux
+      - ui
+    react_component:
+      file_extensions:
+      - .tsx
+      - .jsx
+      - .vue
+      - .svelte
+      keywords: []
+      visual_keywords: []
+    css_tailwind:
+      keywords:
+      - css
+      - tailwind
+      - html
+      - animation
+      - shadcn
+      - framer
+      - responsive styling
+      file_extensions: []
+      visual_keywords: []
+    debugging:
+      keywords:
+      - traceback
+      - stack trace
+      - exception
+      - failing test
+      - test failed
+      - 'error:'
+      - bug
+      - debug
+      - crash
+      file_extensions: []
+      visual_keywords: []
+    test_generation:
+      keywords:
+      - write tests
+      - unit test
+      - integration test
+      - e2e
+      - pytest
+      - jest
+      - vitest
+      - playwright
+      file_extensions: []
+      visual_keywords: []
+    refactor:
+      keywords:
+      - refactor
+      - clean up
+      - rewrite this module
+      - split into
+      - simplify this code
+      file_extensions: []
+      visual_keywords: []
+    repo_wide:
+      keywords:
+      - entire repo
+      - across the repo
+      - all files
+      - migrate
+      - large refactor
+      - end-to-end feature
+      file_extensions: []
+      visual_keywords: []
+    architecture:
+      keywords:
+      - architecture
+      - design the system
+      - scalable
+      - approach
+      - plan
+      - tradeoff
+      - technical design
+      file_extensions: []
+      visual_keywords: []
+    security_auth:
+      keywords:
+      - auth
+      - jwt
+      - oauth
+      - payment
+      - stripe
+      - encryption
+      - xss
+      - csrf
+      - sql injection
+      - permission
+      - admin
+      - secrets
+      file_extensions: []
+      visual_keywords: []
+    devops_infra:
+      keywords:
+      - docker
+      - nginx
+      - kubernetes
+      - k8s
+      - terraform
+      - github actions
+      - ci/cd
+      - deployment
+      - helm
+      file_extensions: []
+      visual_keywords: []
+    documentation:
+      keywords:
+      - readme
+      - docs
+      - document
+      - comment
+      - changelog
+      - commit message
+      file_extensions: []
+      visual_keywords: []
+    explanation:
+      keywords:
+      - explain
+      - what does this do
+      - why is this happening
+      - how does this work
+      file_extensions: []
+      visual_keywords: []
+    writing:
+      keywords:
+      - rewrite
+      - rephrase
+      - summarize
+      - write a message
+      - write an email
+      - make this professional
+      file_extensions: []
+      visual_keywords: []
+    database:
+      keywords:
+      - migration
+      - schema
+      - sql
+      - prisma
+      - alembic
+      - sequelize
+      - drizzle
+      - database
+      - table
+      - index
+      file_extensions: []
+      visual_keywords: []
+    backend_api:
+      keywords:
+      - api
+      - endpoint
+      - server
+      - backend
+      - fastapi
+      - express
+      - django
+      - rails
+      file_extensions: []
+      visual_keywords: []
+  complexity:
+    failure_recovery_phrases:
+    - failed again
+    - still failing
+    - same error
+    - retry failed
+    failure_recovery_min_count: 2
+    repo_wide_keywords:
+    - entire repo
+    - across the repo
+    - all files
+    - migrate
+    - large refactor
+    - end-to-end feature
+    medium_keywords:
+    - multiple files
+    - integration
+    - end-to-end
+    token_tiny_max: 4000
+    token_medium_min: 15000
+    token_hard_min: 60000
+    token_repo_wide_min: 180000
+    files_hard_min: 4
+    files_repo_wide_min: 8
+  risk:
+    dangerous_keywords:
+    - delete database
+    - drop table
+    - production
+    - prod
+    - secrets
+    - .env
+    - terraform apply
+    - irreversible
+    - delete all
+    high_keywords:
+    - auth
+    - jwt
+    - oauth
+    - payment
+    - stripe
+    - encryption
+    - permission
+    - admin
+    - sql injection
+    - xss
+    - csrf
+    - database migration
+    medium_keywords:
+    - migration
+    - deploy
+    - database
+    - billing
+    - credentials
+routing_bias:
+  visual_quality: 0.0
+  debug_depth: 0.0
+  cost_saving: 0.0
+  safety_strictness: 0.9
+routing_policy:
+  strong_models:
+  - glm-5.2
+  - kimi-k2.7-code
+  complexity_repo_wide_model: kimi-k2.7-code
+  complexity_exceptions:
+  - ui_frontend
+  - react_component
+  - css_tailwind
+  - security_auth
+  - architecture
+  risk_high_model_preference: glm-5.2
+runtime:
+  quota_mode: normal

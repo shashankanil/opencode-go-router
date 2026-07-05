@@ -1,0 +1,5 @@
+include README.md
+include LICENSE
+recursive-include config *.yaml
+include opencode.example.jsonc
+include .env.example

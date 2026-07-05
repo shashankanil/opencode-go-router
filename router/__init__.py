@@ -1,0 +1,2 @@
+"""OpenCode Go local router."""
+
