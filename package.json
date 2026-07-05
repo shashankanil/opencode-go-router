@@ -19,7 +19,6 @@
     "config",
     "router",
     "pyproject.toml",
-    "uv.lock",
     "opencode.example.jsonc",
     ".env.example",
     "console/stub.html",
